@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ComprovAzul</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header img {
+      max-width: 220px;
+      height: auto;
+    }
+
+    .header p {
+      margin-top: 10px;
+      color: #1a2e5a;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .card h2 {
+      color: #1a2e5a;
+      font-size: 16px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #009ee3;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a2e5a;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cdd5e0;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus {
+      border-color: #009ee3;
+    }
+
+    .awb-block {
+      background: #f7fafd;
+      border: 1px solid #dce6f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .awb-block .remove-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #e05252;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .file-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #e8f4fd;
+      border: 1.5px dashed #009ee3;
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      color: #009ee3;
+      font-weight: 600;
+      margin-bottom: 8px;
+      transition: background 0.2s;
+    }
+
+    .file-label:hover { background: #d0eaf9; }
+    .file-label input[type="file"] { display: none; }
+
+    .preview-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .preview-area img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cdd5e0;
+    }
+
+    .add-awb-btn {
+      width: 100%;
+      padding: 12px;
+      background: #f0f8ff;
+      border: 1.5px dashed #009ee3;
+      border-radius: 8px;
+      color: #009ee3;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+
+    .add-awb-btn:hover { background: #d0eaf9; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #1a2e5a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .submit-btn:hover { background: #009ee3; }
+    .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+
+    .status-msg {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .status-msg.success {
+      background: #e6f9f0;
+      color: #1a7a4a;
+      border: 1px solid #a3dfc0;
+    }
+
+    .status-msg.error {
+      background: #fdecea;
+      color: #c0392b;
+      border: 1px solid #f5a9a9;
+    }
+
+    .status-msg.loading {
+      background: #e8f4fd;
+      color: #1a2e5a;
+      border: 1px solid #009ee3;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 24px;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <img src="logoazulcargo.png" alt="Azul Cargo Express" />
+    <p>Registro de Comprovantes de Entrega</p>
+  </div>
+
+  <div class="card">
+    <h2>Identificação</h2>
+    <label for="nome">Nome do Motorista</label>
+    <input type="text" id="nome" placeholder="Digite seu nome completo" />
+
+    <label for="data">Data da Entrega</label>
+    <input type="date" id="data" />
+  </div>
+
+  <div class="card">
+    <h2>AWBs e Comprovantes</h2>
+    <div id="awb-container"></div>
+    <button class="add-awb-btn" onclick="adicionarAWB()">+ Adicionar AWB</button>
+  </div>
+
+  <button class="submit-btn" id="btn-enviar" onclick="enviarTudo()">Enviar Comprovantes</button>
+  <div class="status-msg" id="status-msg"></div>
+
+  <div class="footer">ComprovAzul — Torre de Controle</div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcdNjNs8tZsjIbQyhscN7IXGtfhmDnnrx0gQr8bdOJnfjgokVU5tX_VtQgPodjL7Pu/exec';
+
+  let awbCount = 0;
+  const awbData = {};
+
+  function adicionarAWB() {
+    awbCount++;
+    const id = awbCount;
+    awbData[id] = { files: [] };
+
+    const div = document.createElement('div');
+    div.className = 'awb-block';
+    div.id = `awb-block-${id}`;
+    div.innerHTML = `
+      <button class="remove-btn" onclick="removerAWB(${id})" title="Remover AWB">✕</button>
+      <label>Número da AWB</label>
+      <input type="text" id="awb-num-${id}" placeholder="Ex: 12345678" style="margin-bottom:12px;" />
+      <label>Fotos do Comprovante</label>
+      <label class="file-label">
+        <span>📷 Selecionar fotos</span>
+        <input type="file" accept="image/*" multiple onchange="previewFotos(event, ${id})" />
+      </label>
+      <div class="preview-area" id="preview-${id}"></div>
+    `;
+    document.getElementById('awb-container').appendChild(div);
+  }
+
+  function removerAWB(id) {
+    const el = document.getElementById(`awb-block-${id}`);
+    if (el) el.remove();
+    delete awbData[id];
+  }
+
+  function previewFotos(event, id) {
+    const files = Array.from(event.target.files);
+    awbData[id].files = files;
+    const preview = document.getElementById(`preview-${id}`);
+    preview.innerHTML = '';
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = document.createElement('img');
+        img.src = e.target.result;
+        preview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function mostrarStatus(tipo, msg) {
+    const el = document.getElementById('status-msg');
+    el.className = `status-msg ${tipo}`;
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  async function enviarTudo() {
+    const nome = document.getElementById('nome').value.trim();
+    const data = document.getElementById('data').value;
+
+    if (!nome) { mostrarStatus('error', 'Por favor, informe o nome do motorista.'); return; }
+    if (!data) { mostrarStatus('error', 'Por favor, informe a data da entrega.'); return; }
+
+    const blocos = document.querySelectorAll('.awb-block');
+    if (blocos.length === 0) { mostrarStatus('error', 'Adicione pelo menos uma AWB.'); return; }
+
+    const lote = [];
+    let valido = true;
+
+    for (const bloco of blocos) {
+      const idMatch = bloco.id.match(/awb-block-(\d+)/);
+      if (!idMatch) continue;
+      const id = parseInt(idMatch[1]);
+      const awbNum = document.getElementById(`awb-num-${id}`).value.trim();
+
+      if (!awbNum) { mostrarStatus('error', 'Preencha o número de uma AWB antes de enviar.'); valido = false; break; }
+      if (!awbData[id] || awbData[id].files.length === 0) { mostrarStatus('error', `Adicione ao menos uma foto para a AWB ${awbNum}.`); valido = false; break; }
+
+      const fotosBase64 = await Promise.all(awbData[id].files.map(f => toBase64(f)));
+      const nomesArquivos = awbData[id].files.map(f => f.name);
+
+      lote.push({ awb: awbNum, fotos: fotosBase64, nomes: nomesArquivos });
+    }
+
+    if (!valido) return;
+
+    const btn = document.getElementById('btn-enviar');
+    btn.disabled = true;
+    mostrarStatus('loading', 'Enviando comprovantes, aguarde...');
+
+    try {
+      const payload = { nome, data, lote };
+      const response = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+      if (result.status === 'ok') {
+        mostrarStatus('success', `✔ ${result.mensagem}`);
+        setTimeout(() => location.reload(), 3000);
+      } else {
+        mostrarStatus('error', 'Erro ao enviar: ' + result.mensagem);
+        btn.disabled = false;
+      }
+    } catch (err) {
+      mostrarStatus('error', 'Falha na conexão. Tente novamente.');
+      btn.disabled = false;
+    }
+  }
+
+  function toBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  adicionarAWB();
+</script>
+</body>
+</html>
